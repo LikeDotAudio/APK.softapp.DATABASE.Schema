@@ -53,6 +53,9 @@ it does not file the folder at a pipeline stage.
   thing allowed to drop is `init_db.php` (`schema.scanalyzer.mariadb.sql`, header).
 - **A soft app declares itself.** The folder exists to carry `display.json`.
 
+## 📚 Wiki
+Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).
+
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->

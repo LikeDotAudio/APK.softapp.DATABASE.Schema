@@ -1,0 +1,20 @@
+# Architecture — DATABASE.Schema
+
+## What is here
+`display.json` (id `Database_Schema`, group `Scanalyzer`, sub-group `Database`) and documentation. The Scanalyzer reaches this folder through `SCANALYZER.Like.audio/02_DATABASES/DATABASE.Schema`.
+
+## What it points at
+`PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql`:
+
+| Table | One row per |
+|---|---|
+| `paths` | directory (unique SHA-256 `path_key`) |
+| `audio_files` | audio file |
+| `metadata`, `classification`, `spectral_features`, `musicality`, `envelope` | audio file, keyed by `file_id` |
+
+**Applied by** `DATABASE.server.SQL/SRC/tools/apply-schemas.sh`, which `Docker/Dockerfile.node` bakes with the schema as `/opt/apk/schema/20-scanalyzer.mariadb.sql`; `Docker/Dockerfile.php` copies it to `/opt/apk/schema.scanalyzer.mariadb.sql`. By hand: `mariadb -h 127.0.0.1 -u apkaudio -p apkaudio < schema.scanalyzer.mariadb.sql`.
+
+**Read and written by** the Scanalyzer's PHP tier: `Web_Front/public/api/{get_peaks,upload_peak,db_status}.php`.
+
+## How the launcher reads it
+`walk_project()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py` honours `entry` only when it is a file in the folder; this one is not, so the folder opens as itself.
