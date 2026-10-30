@@ -1,24 +1,54 @@
-# Database Schema & Migration (`DATABASE.Schema`)
+# Database Schema (`DATABASE.Schema`)
 
-> **Type**: `sql` Softapp Launcher Manifest Entry  
-> **Target App Route**: `N/A`
-
----
-
-## 📌 Architectural Purpose & Role
-
-This directory serves as a **Softapp Launcher & Manifest Declaration** for the APK.audio WebPortal launcher.
-
-### Why this directory contains no standalone executable source code:
-- **UI & Frontend Implementation**: Built directly within the consolidated Single-Page Application (SPA) frontend in [`Scanalyzer.Like.audio`](../SCANALYZER.Like.audio/Web_Front) and loaded via deep-link routes (e.g. `N/A`).
-- **Backend / DSP Engine**: Feature extraction and data processing are handled by high-performance Rust WASM engines in `oaRustCore` or centralized Python MQTT storage services.
-- **Manifest Definition**: This folder registers `Database Schema & Migration` on the WebPortal launch grid via `display.json`.
+> **Type**: launcher manifest only — no source of its own
+> **Points at**: `PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql`
+> **Remote**: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.Schema.git`
 
 ---
 
-## ⚙️ Manifest Metadata
+## What it is
 
-- **Description**: MariaDB/MySQL database schema, table definitions, and migration scripts for uploading .PEAK metadata into centralized databases.
-- **Arrays In**: `[]`
-- **Data Out**: `[]`
-- **Data Channels**: `[]`
+This repository is two files: this README and `display.json`. It puts **Database Schema &
+Migration** on the launcher as a pointer to the Scanalyzer's MariaDB schema. The schema itself
+is not here, and was never copied here: one copy lives with the MariaDB stack that applies it.
+The Scanalyzer reaches this folder through a symlink,
+`SCANALYZER.Like.audio/02_DATABASES/DATABASE.Schema -> ../../DATABASE.Schema`.
+
+## The schema it names
+
+`PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql` — seven tables behind
+the Scanalyzer's cloud corpus of `.PEAK` analyses:
+
+| Table | One row per |
+|---|---|
+| `paths` | directory (full path interned, unique on a SHA-256 `path_key`) |
+| `audio_files` | audio file |
+| `metadata`, `classification` (UCS category/subcategory), `spectral_features`, `musicality`, `envelope` | audio file, keyed by `file_id` |
+
+- **Idempotent**: every statement is `CREATE TABLE IF NOT EXISTS`, safe against a live corpus.
+- **Applied by**: `DATABASE.server.SQL/SRC/tools/apply-schemas.sh` (baked by `Docker/Dockerfile.node`
+  as `/opt/apk/schema/20-scanalyzer.mariadb.sql`) and copied into `Docker/Dockerfile.php`. By hand:
+  `mariadb -h 127.0.0.1 -u apkaudio -p apkaudio < schema.scanalyzer.mariadb.sql`.
+- **Read and written by** the Scanalyzer's PHP tier,
+  `SCANALYZER.Like.audio/Web_Front/public/api/{get_peaks,upload_peak,db_status}.php`.
+- **Reset and migrations** are not in the schema file: `init_db.php` (drops and recreates) and
+  `migrate_db.php`, `migrate_paths.php`, `migrate_regions.php`, `alter_db.php` sit beside the
+  other endpoints in `Web_Front/public/api/`.
+
+## The manifest
+
+`display.json` is read by `walk_project()` / `place_app()` in
+`PODS/POD.THIN/WEB.OsApi/SRC/server.py`. Its `entry`, `Database/schema.scanalyzer.mariadb.sql`,
+is not a file in this folder, so the reader skips it and opens the folder itself. `kind: "sql"`
+and `topic` are not read by that reader; nothing publishes on
+`APK.audio/Gui/Display/Database_Schema`. `subGroup: "Database"` does not start with a digit, so
+it does not file the folder at a pipeline stage.
+
+## Philosophy
+
+- **One copy of a schema.** The DDL lives in the stack that runs MariaDB and is baked into the
+  images from there (`apply-schemas.sh` header: "never copied into this folder, so there is one
+  copy of each"). This repo points; it does not duplicate.
+- **Additive by default, destructive only by name.** The schema file only creates; the one
+  thing allowed to drop is `init_db.php` (`schema.scanalyzer.mariadb.sql`, header).
+- **A soft app declares itself.** The folder exists to carry `display.json`.

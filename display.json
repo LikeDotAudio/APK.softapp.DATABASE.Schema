@@ -7,7 +7,7 @@
   "kind": "sql",
   "class": "execution",
   "entry": "Database/schema.scanalyzer.mariadb.sql",
-  "description": "MariaDB/MySQL database schema, table definitions, and migration scripts for uploading .PEAK metadata into centralized databases.",
+  "description": "Points at the Scanalyzer's MariaDB schema: seven CREATE TABLE IF NOT EXISTS tables for .PEAK analyses, kept in PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql.",
   "topic": "APK.audio/Gui/Display/Database_Schema",
   "autostart": false
 }
