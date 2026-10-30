@@ -12,4 +12,4 @@ Is `DATABASE.Schema` deployed? Written by `.apk.scripts/smoke.py` from the modul
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/DATABASE/DATABASE.Schema`
 
-<!-- smoke:sig 1b4e2730e66f since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 732e66a2aa80 since 2026-10-30 12:51 EDT -->
