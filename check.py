@@ -6,7 +6,7 @@
     python3 check.py      exit 0 = fine, 1 = the pointer or the manifest drifted
 
 1. The schema the README and display.json name exists where they say,
-   PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql, and
+   PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql, and
    still declares the seven CREATE TABLE IF NOT EXISTS tables the README lists.
 2. display.json has no key the 2026-10-30 audit found inert (`topic`, `kind`,
    an `entry` outside this folder), and its name does not promise migrations.
@@ -18,7 +18,7 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-SCHEMA = "PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql"
+SCHEMA = "PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql"
 TABLES = {"paths", "audio_files", "metadata", "classification", "spectral_features", "musicality", "envelope"}
 
 

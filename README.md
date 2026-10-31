@@ -1,7 +1,7 @@
 # Database Schema (`DATABASE.Schema`)
 
 > **Type**: launcher manifest only — no source of its own
-> **Points at**: `PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql`
+> **Points at**: `PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql`
 > **Remote**: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.Schema.git`
 
 ---
@@ -10,13 +10,13 @@
 
 This repository is two files: this README and `display.json`. It puts **Database Schema** on
 the launcher as a pointer to the Scanalyzer's MariaDB schema. The schema itself
-is not here, and was never copied here: one copy lives with the MariaDB stack that applies it.
+is not here, and was never copied here: one copy lives with the Scanalyzer that authors it, and the MariaDB stack COPYs it from there.
 The Scanalyzer reaches this folder through a symlink,
 `SCANALYZER.Like.audio/02_DATABASES/DATABASE.Schema -> ../../../DATABASE/DATABASE.Schema`.
 
 ## The schema it names
 
-`PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql` — seven tables behind
+`PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql` — seven tables behind
 the Scanalyzer's cloud corpus of `.PEAK` analyses:
 
 | Table | One row per |
@@ -26,8 +26,9 @@ the Scanalyzer's cloud corpus of `.PEAK` analyses:
 | `metadata`, `classification` (UCS category/subcategory), `spectral_features`, `musicality`, `envelope` | audio file, keyed by `file_id` |
 
 - **Idempotent**: every statement is `CREATE TABLE IF NOT EXISTS`, safe against a live corpus.
-- **Applied by**: `DATABASE.server.SQL/SRC/tools/apply-schemas.sh` (baked by `Docker/Dockerfile.node`
-  as `/opt/apk/schema/20-scanalyzer.mariadb.sql`) and copied into `Docker/Dockerfile.php`. By hand:
+- **Authored by** the Scanalyzer (its domain model, beside scan-api), since 2026-10-30.
+- **Applied by**: `DATABASE.server.SQL/SRC/tools/apply-schemas.sh`; `DATABASE.server.SQL/Docker/Dockerfile.node`
+  COPYs the file from the Scanalyzer as `/opt/apk/schema/20-scanalyzer.mariadb.sql`. By hand:
   `mariadb -h 127.0.0.1 -u apkaudio -p apkaudio < schema.scanalyzer.mariadb.sql`.
 - **Read and written by** the Scanalyzer's PHP tier,
   `SCANALYZER.Like.audio/Web_Front/public/api/{get_peaks,upload_peak,db_status}.php`.

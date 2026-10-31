@@ -5,7 +5,7 @@
   "group": "Scanalyzer",
   "subGroup": "Database",
   "class": "execution",
-  "description": "Points at the Scanalyzer's MariaDB schema: seven CREATE TABLE IF NOT EXISTS tables for .PEAK analyses, kept in PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql. Migrations are not here: they are the Scanalyzer's Web_Front/public/api/migrate_*.php and alter_db.php.",
+  "description": "Points at the Scanalyzer's MariaDB schema: seven CREATE TABLE IF NOT EXISTS tables for .PEAK analyses, kept in PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql. Migrations are not here: they are the Scanalyzer's Web_Front/public/api/migrate_*.php and alter_db.php.",
   "autostart": false,
   "tech": "folder"
 }

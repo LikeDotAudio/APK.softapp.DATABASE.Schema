@@ -4,7 +4,7 @@
 `display.json` (id `Database_Schema`, group `Scanalyzer`, sub-group `Database`) and documentation. The Scanalyzer reaches this folder through `SCANALYZER.Like.audio/02_DATABASES/DATABASE.Schema`.
 
 ## What it points at
-`PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql`:
+`PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql`:
 
 | Table | One row per |
 |---|---|
@@ -12,7 +12,7 @@
 | `audio_files` | audio file |
 | `metadata`, `classification`, `spectral_features`, `musicality`, `envelope` | audio file, keyed by `file_id` |
 
-**Applied by** `DATABASE.server.SQL/SRC/tools/apply-schemas.sh`, which `Docker/Dockerfile.node` bakes with the schema as `/opt/apk/schema/20-scanalyzer.mariadb.sql`; `Docker/Dockerfile.php` copies it to `/opt/apk/schema.scanalyzer.mariadb.sql`. By hand: `mariadb -h 127.0.0.1 -u apkaudio -p apkaudio < schema.scanalyzer.mariadb.sql`.
+**Applied by** `DATABASE.server.SQL/SRC/tools/apply-schemas.sh`, which `DATABASE.server.SQL/Docker/Dockerfile.node` bakes, COPYing the schema from the Scanalyzer as `/opt/apk/schema/20-scanalyzer.mariadb.sql` (Dockerfile.php no longer carries it since LOOSE-schema-union-applier). By hand: `mariadb -h 127.0.0.1 -u apkaudio -p apkaudio < schema.scanalyzer.mariadb.sql`.
 
 **Read and written by** the Scanalyzer's PHP tier: `Web_Front/public/api/{get_peaks,upload_peak,db_status}.php`.
 

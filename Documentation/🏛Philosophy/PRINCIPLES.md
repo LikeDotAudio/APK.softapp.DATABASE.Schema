@@ -4,7 +4,7 @@ A launcher manifest that points at the Scanalyzer's MariaDB schema. Ecosystem ru
 
 | Principle | Kept by |
 |---|---|
-| **One copy of a schema.** The DDL lives with the stack that runs MariaDB and is baked from there; this repo points, it does not duplicate. | `PODS/POD.database/DATABASE.server.SQL/SRC/schema.scanalyzer.mariadb.sql`; `SRC/tools/apply-schemas.sh` header |
+| **One copy of a schema.** The DDL lives with its author, the Scanalyzer, and the MariaDB stack COPYs it from there; this repo points, it does not duplicate. | `PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql`; `SRC/tools/apply-schemas.sh` header |
 | **Additive by default, destructive only by name.** Every statement is `CREATE TABLE IF NOT EXISTS` (7 tables); the only thing allowed to drop is `init_db.php`. | the schema file; `SCANALYZER.Like.audio/Web_Front/public/api/init_db.php` |
 | **A pointer is checked.** The schema it names must exist with the tables the README lists. | `check.py` |
 | **A soft app declares itself.** The folder exists to carry `display.json`. | `display.json` |
