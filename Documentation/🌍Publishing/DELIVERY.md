@@ -1,7 +1,7 @@
 # Delivery — DATABASE.Schema
 
 ## Build and test
-Nothing to build. The only check is `.apk.scripts/smoke.py` (HEAD on origin) — [SMOKE.md](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md). No CI workflow.
+Nothing to build. Tested: `python3 check.py` (the schema exists with its seven tables; the manifest carries no inert key; by hand). Deployment check: `.apk.scripts/smoke.py` (HEAD on origin) — [SMOKE.md](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md). No CI workflow.
 
 ## Where it lands
 - **The manifest** rides with the Softapps tree: into WEB.Frontend-Assets and Storage-Portal on a node (`up-stack.sh WEB.Frontend-Assets`, `up-stack.sh DATABASE.server.SQL` after an edit), and to `https://apk.audio/APK:Softapps/DATABASE/DATABASE.Schema/` through the root repo's `ci.yml` FTPS deploy after a submodule bump.
@@ -11,3 +11,10 @@ Nothing to build. The only check is `.apk.scripts/smoke.py` (HEAD on origin) —
 The submodule bump into the APK.audio root; node image rebuilds.
 
 Repository: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.Schema.git`
+
+## Delivered from the 2026-10-30 audit
+
+- **README and architecture page match `display.json`** — "The manifest" now describes no `entry`, `tech: folder` (commit `43b5b2a`) and the real symlink target; the architecture page likewise. The tile stays in the OS launcher under Scanalyzer › Database.
+- **Inert `topic` and `kind` dropped**, and the name is "Database Schema" (no "& Migration"); the description says where migrations live (the Scanalyzer's `Web_Front/public/api/`).
+- **Pointer check** — `check.py` fails if the schema file moves, its tables change, or the manifest drifts back. Verified: `python3 check.py` → OK, 7 tables.
+- **Link the tile to the schema** — Kept by design: the Softapps walker opens only files inside the folder, so a direct link means a copy, against the one-copy rule (PRINCIPLES "Kept by design").

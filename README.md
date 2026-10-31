@@ -8,11 +8,11 @@
 
 ## What it is
 
-This repository is two files: this README and `display.json`. It puts **Database Schema &
-Migration** on the launcher as a pointer to the Scanalyzer's MariaDB schema. The schema itself
+This repository is two files: this README and `display.json`. It puts **Database Schema** on
+the launcher as a pointer to the Scanalyzer's MariaDB schema. The schema itself
 is not here, and was never copied here: one copy lives with the MariaDB stack that applies it.
 The Scanalyzer reaches this folder through a symlink,
-`SCANALYZER.Like.audio/02_DATABASES/DATABASE.Schema -> ../../DATABASE.Schema`.
+`SCANALYZER.Like.audio/02_DATABASES/DATABASE.Schema -> ../../../DATABASE/DATABASE.Schema`.
 
 ## The schema it names
 
@@ -38,11 +38,18 @@ the Scanalyzer's cloud corpus of `.PEAK` analyses:
 ## The manifest
 
 `display.json` is read by `walk_project()` / `place_app()` in
-`PODS/POD.THIN/WEB.OsApi/SRC/server.py`. Its `entry`, `Database/schema.scanalyzer.mariadb.sql`,
-is not a file in this folder, so the reader skips it and opens the folder itself. `kind: "sql"`
-and `topic` are not read by that reader; nothing publishes on
-`APK.audio/Gui/Display/Database_Schema`. `subGroup: "Database"` does not start with a digit, so
-it does not file the folder at a pipeline stage.
+`PODS/POD.THIN/WEB.OsApi/SRC/server.py`. It has no `entry` and declares `"tech": "folder"`, so the
+launcher opens this folder itself (commit `43b5b2a`). That walker only opens a file inside the
+folder (`declared_entry_file()`), so the tile cannot open the schema directly without a copy
+here, which the one-copy rule below forbids; the `description` names the schema's path instead.
+There is no `topic` or `kind`: nothing publishes for this tile and the walker does not read
+`kind` for a Softapps folder. `subGroup: "Database"` does not start with a digit, so it does not
+file the folder at a pipeline stage.
+
+## Check
+
+`python3 check.py` — fails if the schema file moves or its seven tables change from the list above,
+or if the manifest regains an inert key or a "Migration" promise.
 
 ## Philosophy
 
