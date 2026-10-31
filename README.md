@@ -11,8 +11,7 @@
 This repository is two files: this README and `display.json`. It puts **Database Schema** on
 the launcher as a pointer to the Scanalyzer's MariaDB schema. The schema itself
 is not here, and was never copied here: one copy lives with the Scanalyzer that authors it, and the MariaDB stack COPYs it from there.
-The Scanalyzer reaches this folder through a symlink,
-`SCANALYZER.Like.audio/02_DATABASES/DATABASE.Schema -> ../../../DATABASE/DATABASE.Schema`.
+The Scanalyzer's `02_DATABASES/` symlinks into this family were removed on 2026-10-30 (SCANALYZER.Like.audio), so nothing reaches this folder by file path.
 
 ## The schema it names
 

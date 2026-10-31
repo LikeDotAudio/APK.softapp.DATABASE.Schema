@@ -1,7 +1,7 @@
 # Architecture — DATABASE.Schema
 
 ## What is here
-`display.json` (id `Database_Schema`, group `Scanalyzer`, sub-group `Database`) and documentation. The Scanalyzer reaches this folder through `SCANALYZER.Like.audio/02_DATABASES/DATABASE.Schema`.
+`display.json` (id `Database_Schema`, group `Scanalyzer`, sub-group `Database`) and documentation. The Scanalyzer's `02_DATABASES/` symlinks into this family were removed on 2026-10-30 (SCANALYZER.Like.audio), so nothing reaches this folder by file path.
 
 ## What it points at
 `PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql`:
