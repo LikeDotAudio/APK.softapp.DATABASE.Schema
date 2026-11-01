@@ -20,3 +20,6 @@ Repository: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.Schema.git`
 - **Link the tile to the schema** — Kept by design: the Softapps walker opens only files inside the folder, so a direct link means a copy, against the one-copy rule (PRINCIPLES "Kept by design").
 - **Pointer follows the schema to its author** (W07 handoff) — the schema moved to `SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql`; `check.py`, `display.json`, README, architecture and principles point there, and the stale "Dockerfile.php copies it" line is gone. Verified: `python3 check.py` OK, 7 tables.
 - **Inbound symlink removed upstream** — SCANALYZER.Like.audio dropped `02_DATABASES/DATABASE.Schema` (S01, 2026-10-30); README and architecture updated.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
