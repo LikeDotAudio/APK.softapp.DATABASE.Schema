@@ -12,6 +12,12 @@ The submodule bump into the APK.audio root; node image rebuilds.
 
 Repository: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.Schema.git`
 
+## Delivered 2026-11-04
+
+From this repository's own commits (the commit message is the record):
+
+- feat(softapp): errors with a way back, and what the app takes in, puts out and lets you control (`1d11d67`)
+
 ## Delivered from the 2026-10-30 audit
 
 - **README and architecture page match `display.json`** — "The manifest" now describes no `entry`, `tech: folder` (commit `43b5b2a`) and the real symlink target; the architecture page likewise. The tile stays in the OS launcher under Scanalyzer › Database.
