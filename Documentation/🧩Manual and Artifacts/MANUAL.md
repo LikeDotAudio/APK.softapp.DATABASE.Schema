@@ -11,7 +11,7 @@ This folder puts the **Database Schema** tile on the Launch Pad. The tile points
 
 ## Install and start
 
-There is nothing to install.
+You do not install anything.
 
 ## Operate
 
