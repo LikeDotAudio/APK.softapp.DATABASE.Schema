@@ -9,5 +9,6 @@ How to use it and how it is built.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — DATABASE.Schema |
 | [INTERFACES.md](INTERFACES.md) | APK.softapp.DATABASE.Schema — interfaces and deployment |
+| [MANUAL.md](MANUAL.md) | DATABASE.Schema manual |
 | [SMOKE.md](SMOKE.md) | Smoke test — DATABASE.Schema |
 <!-- /wiki:index -->

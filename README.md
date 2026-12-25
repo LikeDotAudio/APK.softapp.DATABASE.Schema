@@ -38,7 +38,7 @@ the Scanalyzer's cloud corpus of `.PEAK` analyses:
 ## The manifest
 
 `display.json` is read by `walk_project()` / `place_app()` in
-`PODS/POD.THIN/WEB.OsApi/SRC/server.py`. It has no `entry` and declares `"tech": "folder"`, so the
+`PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`. It has no `entry` and declares `"tech": "folder"`, so the
 launcher opens this folder itself (commit `43b5b2a`). That walker only opens a file inside the
 folder (`declared_entry_file()`), so the tile cannot open the schema directly without a copy
 here, which the one-copy rule below forbids; the `description` names the schema's path instead.
@@ -66,3 +66,10 @@ Principles, architecture and delivery: [Documentation/README.md](Documentation/R
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
+
+## Manual, contracts, character, ideas
+
+- [Manual](Documentation/🧩Manual%20and%20Artifacts/MANUAL.md) (Simplified Technical English)
+- [Contracts](Documentation/🤝Standards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/🏛Philosophy/CHARACTER.md)
+- [Development ideas](Documentation/💡Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)

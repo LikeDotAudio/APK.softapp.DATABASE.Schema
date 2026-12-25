@@ -17,4 +17,4 @@
 **Read and written by** the Scanalyzer's PHP tier: `Web_Front/public/api/{get_peaks,upload_peak,db_status}.php`.
 
 ## How the launcher reads it
-`walk_project()` in `PODS/POD.THIN/WEB.OsApi/SRC/server.py` finds no `entry` and `"tech": "folder"` (commit `43b5b2a`), so the folder opens as itself; it would honour an `entry` only for a file inside the folder. No `topic`, no `kind`. `python3 check.py` proves the schema path in the `description` resolves.
+`walk_project()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py` finds no `entry` and `"tech": "folder"` (commit `43b5b2a`), so the folder opens as itself; it would honour an `entry` only for a file inside the folder. No `topic`, no `kind`. `python3 check.py` proves the schema path in the `description` resolves.
