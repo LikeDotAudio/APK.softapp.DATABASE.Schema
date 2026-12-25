@@ -19,3 +19,11 @@
 `PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Docker/schema.scanalyzer.mariadb.sql`, checked for exactly these tables (`check.py:22`): `paths`, `audio_files`, `metadata`, `classification`, `spectral_features`, `musicality`, `envelope`. Each is `CREATE TABLE IF NOT EXISTS`.
 
 External standard: MariaDB SQL.
+
+The manifest also sets `icon`, `group: Scanalyzer`, `subGroup: Database`, `class: execution`, `autostart: false`. Its description names `Web_Front/public/api/migrate_*.php` and `alter_db.php` as the owners of migrations. `check.py` finds the monorepo root by `PODS/` plus `.gitmodules` (`check.py:66`) and reports `bad_json` / `config_invalid` for an unreadable manifest (`:25-53`).
+
+## Audit coverage
+
+Read line by line: `check.py`, `display.json`.
+
+Not read: `README.md` and other documentation pages.
